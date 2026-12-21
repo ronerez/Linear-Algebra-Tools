@@ -9,6 +9,10 @@ h2 { font-size: 18px; margin: 0 0 6px; }
 h3 { font-size: 13px; margin: 0; color: var(--muted); }
 main { display: grid; gap: 18px; padding: 26px 18px 40px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 12px 34px #19285014; min-width: 0; }
+/* Strip the default link underline from the card so <p> and KaTeX stay clean, then restore it on <h2> */
+a.card { display: block; text-decoration: none; color: inherit; }
+a.card h2 { text-decoration: underline; }
+a.card p { margin: 0; }
 .muted { color: var(--muted); font-size: 13px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .box { background: #f7f8fc; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
@@ -24,3 +28,34 @@ button.secondary { background: #edf1ff; color: #2947b5; }
 summary { cursor: pointer; font-weight: 700; margin: 16px 0 8px; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 footer { text-align: center; padding-bottom: 28px; }
+.formula-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.formula-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.general-formula {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .formula-row {
+    flex-direction: column;
+  }
+
+  .formula-input,
+  .general-formula {
+    width: 100%;
+  }
+}
+
+.formula-buttons {
+  margin-top: 1rem;
+}
